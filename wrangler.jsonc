@@ -1,0 +1,38 @@
+{
+  // Match the Worker name configured in the Cloudflare dashboard
+  // (Workers Builds CI overrides this if different, and may open a PR to sync it)
+  "name": "dt-pages",
+  "main": "workers/contact-worker.js",
+  "compatibility_date": "2026-10-23",
+  // Preserve dashboard-managed variables (SENDER_EMAIL, RECIPIENT_EMAILS, etc.) across deploys
+  "keep_vars": true,
+  // build/build.mjs transforms static site files in place on Cloudflare (/opt/buildhome/repo)
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Cloudflare Email Sending binding (Workers Free sends to verified Destination Addresses)
+  "send_email": [
+    {
+      "name": "SEND_EMAIL"
+      // Uncomment below (after `npx wrangler login`) to send real test emails during `npm run dev`:
+      // , "remote": true
+    }
+  ],
+  // Configure SENDER_EMAIL and RECIPIENT_EMAILS in Cloudflare Dashboard:
+  //   Worker -> Settings -> Variables and Secrets
+  // Or uncomment "vars" below (values here override dashboard values on deploy):
+  // "vars": {
+  //   "SENDER_NAME": "Davis Tool Website",
+  //   "SENDER_EMAIL": "contact@davistool.com",
+  //   "RECIPIENT_EMAILS": "recipient1@example.com,recipient2@example.com"
+  // },
+  "previews": {
+    "send_email": [
+      {
+        "name": "SEND_EMAIL"
+      }
+    ]
+  }
+}

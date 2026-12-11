@@ -1,1 +1,8 @@
-style.css
+node_modules/
+.dev.vars
+workers/node_modules/
+*.local
+.DS_Store
+.wrangler/
+*.example
+.vscode/settings.json

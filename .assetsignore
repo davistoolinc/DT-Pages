@@ -1,0 +1,18 @@
+# Exclude repository tooling, build internals, and backend worker source from static asset uploads
+.git
+.vscode
+.wrangler
+.DS_Store
+.gitignore
+.dev.vars
+.dev.vars.*
+*.local
+build
+node_modules
+workers
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+buildOutput.json
+ls.json

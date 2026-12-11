@@ -1,25 +1,78 @@
 {
 	"files": [
 		{
-			"name": "BradIlluminator.jpg",
-			"path": "/Pictures/BradIlluminator.jpg"
-		},
-		{
 			"name": "BuildingHome.jpg",
 			"path": "/Pictures/BuildingHome.jpg"
 		},
 		{
-			"name": "DTLogo.png",
-			"path": "/Pictures/DTLogo.png"
+			"name": "CIM_01.webp",
+			"path": "/Pictures/CIM_01.webp"
 		},
 		{
-			"name": "logo-img.jpg",
-			"path": "/Pictures/logo-img.jpg"
+			"name": "DTInc logo_better.jpg",
+			"path": "/Pictures/DTInc logo_better.jpg"
 		},
 		{
-			"name": "ScreenshotMold.jpg",
-			"path": "/Pictures/ScreenshotMold.jpg"
+			"name": "DTInc logo_better.webp",
+			"path": "/Pictures/DTInc logo_better.webp"
+		},
+		{
+			"name": "MIM_01.webp",
+			"path": "/Pictures/MIM_01.webp"
+		},
+		{
+			"name": "MIM_02.webp",
+			"path": "/Pictures/MIM_02.webp"
+		},
+		{
+			"name": "MIM_03.webp",
+			"path": "/Pictures/MIM_03.webp"
+		},
+		{
+			"name": "MIM_04.webp",
+			"path": "/Pictures/MIM_04.webp"
+		},
+		{
+			"name": "MIM_05.webp",
+			"path": "/Pictures/MIM_05.webp"
+		},
+		{
+			"name": "Plastic_01.webp",
+			"path": "/Pictures/Plastic_01.webp"
+		},
+		{
+			"name": "Plastic_02.webp",
+			"path": "/Pictures/Plastic_02.webp"
+		},
+		{
+			"name": "Plastic_03.webp",
+			"path": "/Pictures/Plastic_03.webp"
+		},
+		{
+			"name": "Plastic_04.webp",
+			"path": "/Pictures/Plastic_04.webp"
+		},
+		{
+			"name": "Plastic_05.webp",
+			"path": "/Pictures/Plastic_05.webp"
+		},
+		{
+			"name": "Plastic_06.webp",
+			"path": "/Pictures/Plastic_06.webp"
+		},
+		{
+			"name": "Plastic_07.webp",
+			"path": "/Pictures/Plastic_07.webp"
+		},
+		{
+			"name": "Stamp_01.webp",
+			"path": "/Pictures/Stamp_01.webp"
 		}
 	],
-	"folders": []
+	"folders": [
+		{
+			"name": "responsive",
+			"path": "/Pictures/responsive"
+		}
+	]
 }
