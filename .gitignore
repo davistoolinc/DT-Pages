@@ -1,8 +1,11 @@
 node_modules/
 .dev.vars
+.env
+.env.*
 workers/node_modules/
 *.local
 .DS_Store
 .wrangler/
 *.example
 .vscode/settings.json
+README.md

@@ -1,4 +1,4 @@
-# robots.txt for https://davistool.com
+# robots.txt for https://davistoolinc.com
 User-agent: *
 Allow: /
 
@@ -6,4 +6,4 @@ Allow: /
 Disallow: /build/
 
 # Sitemap location
-Sitemap: https://davistool.com/sitemap.xml
+Sitemap: https://davistoolinc.com/sitemap.xml

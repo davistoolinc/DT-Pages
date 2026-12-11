@@ -54,24 +54,24 @@ Website redesign for **Davis Tool, Inc.** (Spokane Valley, WA) featuring an inte
   ```sh
   npm run dev
   ```
-  Opens the site + `/api/contact` Worker together at `http://127.0.0.1:8787` using local values from `.dev.vars` (copied from `.dev.vars.example`, gitignored).
+  Opens the site + `/api/contact` Worker together at `http://127.0.0.1:8787` using local values from `.env` (or `.dev.vars`, both gitignored).
   - **Simulated mode (default, no Cloudflare login required):** Submitting the form validates the payload in Cloudflare's local Workers runtime and writes the rendered `.html` and `.txt` emails to `.wrangler/tmp/email/` (paths are printed in the terminal so you can open the HTML directly in your browser to check styling).
-  - **Live email mode from localhost:** Run `npx wrangler login`, put your real onboarded `SENDER_EMAIL` and verified `RECIPIENT_EMAILS` in `.dev.vars`, uncomment `"remote": true` under `send_email` in `wrangler.jsonc`, and run `npm run dev` (use `npm run dev -- --local` to switch back to simulated mode anytime).
+  - **Live email mode from localhost:** Run `npx wrangler login`, put your real onboarded `SENDER_EMAIL` and verified `RECIPIENT_EMAILS` in `.env` (or `.dev.vars`), uncomment `"remote": true` under `send_email` in `wrangler.jsonc`, and run `npm run dev` (use `npm run dev -- --local` to switch back to simulated mode anytime).
 - **Build static distribution (`build/output/`):**
   ```sh
   npm run build
   ```
 - **Contact Form Email Setup & Cloudflare Deployment (`wrangler.jsonc` + `workers/contact-worker.js`):**
-  The root `wrangler.jsonc` deploys both the static site and `POST /api/contact` as a single Cloudflare Worker (`dt-pages`) using the native `SEND_EMAIL` binding, so the frontend works on any domain (localhost, branch previews, or `davistool.com`) with no URL changes.
+  The root `wrangler.jsonc` deploys both the static site and `POST /api/contact` as a single Cloudflare Worker (`dt-pages`) using the native `SEND_EMAIL` binding, so the frontend works on any domain (localhost, branch previews, or `davistoolinc.com`) with no URL changes.
   1. **Connect Workers Builds in Cloudflare Dashboard** to `davistoolinc/DT-Pages`:
      - **Build command:** `npm run build`
      - **Deploy command:** `npx wrangler deploy`
   2. **Attach Custom Domains** under **Workers & Pages → `dt-pages` → Settings → Domains & Routes**:
-     - Add `davistool.com` and `www.davistool.com` (recommended: redirect `www.davistool.com` to `https://davistool.com/`).
-  3. **Onboard `davistool.com` for Email Sending** in Cloudflare Dashboard → **Compute → Email Service → Email Sending → Onboard Domain** (adds `cf-bounce` MX/SPF, DKIM, and optional DMARC without touching root `MX` records).
+     - Add `davistoolinc.com` and `www.davistoolinc.com` (recommended: redirect `www.davistoolinc.com` to `https://davistoolinc.com/`).
+  3. **Onboard `davistoolinc.com` for Email Sending** in Cloudflare Dashboard → **Compute → Email Service → Email Sending → Onboard Domain** (adds `cf-bounce` MX/SPF, DKIM, and optional DMARC without touching root `MX` records).
   4. **Verify all recipient emails** under **Compute → Email Service → Email Routing → Destination Addresses** (required for free sending on the Workers Free plan).
-  5. **Set runtime variables** in Cloudflare Dashboard → **Workers & Pages → `dt-pages` → Settings → Variables and Secrets** (preserved across deploys via `"keep_vars": true`, and also configurable under **Previews Base** for branch previews):
-     - `SENDER_EMAIL` — e.g. `contact@davistool.com`
-     - `RECIPIENT_EMAILS` — comma-separated list of verified destination addresses, e.g. `first@example.com,second@gmail.com`
+  5. **Set runtime variables / secrets** in Cloudflare Dashboard → **Workers & Pages → `dt-pages` → Settings → Variables and Secrets** (preserved across deploys via `"keep_vars": true`, and also configurable under **Previews Base** for branch previews), or upload `.env` in bulk via `npx wrangler secret bulk .env`:
+     - `SENDER_EMAIL` — e.g. `contact@davistoolinc.com`
+     - `RECIPIENT_EMAILS` — comma-separated list of verified destination addresses (`samsdevbiz@gmail.com` for the test branch; `neal@davistool.com,brad@davistool.com` for production)
      - `SENDER_NAME` *(optional)* — defaults to `Davis Tool Website`
      - `SITE_DOMAIN` *(optional)* — overrides the domain displayed in the email header (defaults to the request hostname)

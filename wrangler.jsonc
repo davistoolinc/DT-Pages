@@ -21,11 +21,11 @@
     }
   ],
   // Configure SENDER_EMAIL and RECIPIENT_EMAILS in Cloudflare Dashboard:
-  //   Worker -> Settings -> Variables and Secrets
+  //   Worker -> Settings -> Variables and Secrets (or push via `npx wrangler secret bulk .env`)
   // Or uncomment "vars" below (values here override dashboard values on deploy):
   // "vars": {
   //   "SENDER_NAME": "Davis Tool Website",
-  //   "SENDER_EMAIL": "contact@davistool.com",
+  //   "SENDER_EMAIL": "contact@davistoolinc.com",
   //   "RECIPIENT_EMAILS": "recipient1@example.com,recipient2@example.com"
   // },
   "previews": {

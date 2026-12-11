@@ -17,9 +17,10 @@
  *   SEND_EMAIL        — Cloudflare Email Sending binding (`send_email`)
  *
  * Required Environment Variables (set in Cloudflare Dashboard → Worker →
- * Settings → Variables and Secrets, or in `.dev.vars` for local testing):
+ * Settings → Variables and Secrets, via `npx wrangler secret bulk .env`, or in
+ * `.env` / `.dev.vars` for local testing):
  *   SENDER_EMAIL      — "From" email on a domain onboarded in Cloudflare Email
- *                       Sending, e.g. contact@davistool.com.
+ *                       Sending, e.g. contact@davistoolinc.com.
  *   RECIPIENT_EMAILS  — Comma-separated list of destination email addresses,
  *                       e.g. "first@example.com, second@gmail.com".
  *                       On the Workers Free plan, every recipient must be a
@@ -35,7 +36,7 @@
  */
 
 const DEFAULT_SENDER_NAME = 'Davis Tool Website';
-const DEFAULT_SITE_DOMAIN = 'davistool.com';
+const DEFAULT_SITE_DOMAIN = 'davistoolinc.com';
 const MAX_RECIPIENTS      = 50; // Cloudflare Email Sending limit across to/cc/bcc
 const EMAIL_REGEX         = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
