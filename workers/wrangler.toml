@@ -15,8 +15,8 @@ name = "SEND_EMAIL"
 # Set SENDER_EMAIL and RECIPIENT_EMAILS in the Cloudflare Dashboard
 # (Worker -> Settings -> Variables and Secrets), in `.dev.vars` locally,
 # or uncomment [vars] below:
-# [vars]
-# SENDER_NAME = "Davis Tool Website"
-# SENDER_EMAIL = "contact@davistoolinc.com"
-# RECIPIENT_EMAILS = "recipient1@example.com,recipient2@example.com"
-# ALLOWED_ORIGIN = "https://davistoolinc.com,https://www.davistoolinc.com"
+[vars]
+SENDER_NAME = "Davis Tool Website"
+SENDER_EMAIL = "contact@davistoolinc.com"
+RECIPIENT_EMAILS = "samsdevbiz@gmail.com"
+ALLOWED_ORIGIN = "https://davistoolinc.com,https://www.davistoolinc.com"
