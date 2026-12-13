@@ -15,9 +15,9 @@
   // Cloudflare Email Sending binding (Workers Free sends to verified Destination Addresses)
   "send_email": [
     {
-      "name": "SEND_EMAIL"
+      "name": "EMAIL"
       // Uncomment below (after `npx wrangler login`) to send real test emails during `npm run dev`:
-      // , "remote": true
+      , "remote": true
     }
   ],
   // Configure SENDER_EMAIL and RECIPIENT_EMAILS in Cloudflare Dashboard:
