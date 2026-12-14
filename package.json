@@ -1,7 +1,8 @@
 {
 	"scripts": {
 		"build": "node build/build.mjs",
-		"dev": "wrangler dev"
+		"dev": "npm run build && wrangler dev",
+		"deploy": "npm run build && wrangler deploy"
 	},
 	"dependencies": {
 		"strip-comments": "^2.0.1"
