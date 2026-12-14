@@ -1,0 +1,9 @@
+# robots.txt for https://davistoolinc.com
+User-agent: *
+Allow: /
+
+# Disallow internal build artifacts
+Disallow: /build/
+
+# Sitemap location
+Sitemap: https://davistoolinc.com/sitemap.xml

@@ -1,0 +1,285 @@
+{
+	"files": [
+		{
+			"name": "BuildingHome-1400w.avif",
+			"path": "/Pictures/responsive/BuildingHome-1400w.avif"
+		},
+		{
+			"name": "BuildingHome-1400w.webp",
+			"path": "/Pictures/responsive/BuildingHome-1400w.webp"
+		},
+		{
+			"name": "BuildingHome-2000w.avif",
+			"path": "/Pictures/responsive/BuildingHome-2000w.avif"
+		},
+		{
+			"name": "BuildingHome-2000w.webp",
+			"path": "/Pictures/responsive/BuildingHome-2000w.webp"
+		},
+		{
+			"name": "BuildingHome-2800w.avif",
+			"path": "/Pictures/responsive/BuildingHome-2800w.avif"
+		},
+		{
+			"name": "BuildingHome-2800w.webp",
+			"path": "/Pictures/responsive/BuildingHome-2800w.webp"
+		},
+		{
+			"name": "BuildingHome-3600w.avif",
+			"path": "/Pictures/responsive/BuildingHome-3600w.avif"
+		},
+		{
+			"name": "BuildingHome-3600w.webp",
+			"path": "/Pictures/responsive/BuildingHome-3600w.webp"
+		},
+		{
+			"name": "BuildingHome-800w.avif",
+			"path": "/Pictures/responsive/BuildingHome-800w.avif"
+		},
+		{
+			"name": "BuildingHome-800w.webp",
+			"path": "/Pictures/responsive/BuildingHome-800w.webp"
+		},
+		{
+			"name": "CIM_01-480w.avif",
+			"path": "/Pictures/responsive/CIM_01-480w.avif"
+		},
+		{
+			"name": "CIM_01-480w.webp",
+			"path": "/Pictures/responsive/CIM_01-480w.webp"
+		},
+		{
+			"name": "CIM_01-800w.avif",
+			"path": "/Pictures/responsive/CIM_01-800w.avif"
+		},
+		{
+			"name": "CIM_01-800w.webp",
+			"path": "/Pictures/responsive/CIM_01-800w.webp"
+		},
+		{
+			"name": "DTInc_logo-256w.avif",
+			"path": "/Pictures/responsive/DTInc_logo-256w.avif"
+		},
+		{
+			"name": "DTInc_logo-256w.webp",
+			"path": "/Pictures/responsive/DTInc_logo-256w.webp"
+		},
+		{
+			"name": "DTInc_logo-512w.avif",
+			"path": "/Pictures/responsive/DTInc_logo-512w.avif"
+		},
+		{
+			"name": "DTInc_logo-512w.webp",
+			"path": "/Pictures/responsive/DTInc_logo-512w.webp"
+		},
+		{
+			"name": "MIM_01-480w.avif",
+			"path": "/Pictures/responsive/MIM_01-480w.avif"
+		},
+		{
+			"name": "MIM_01-480w.webp",
+			"path": "/Pictures/responsive/MIM_01-480w.webp"
+		},
+		{
+			"name": "MIM_01-800w.avif",
+			"path": "/Pictures/responsive/MIM_01-800w.avif"
+		},
+		{
+			"name": "MIM_01-800w.webp",
+			"path": "/Pictures/responsive/MIM_01-800w.webp"
+		},
+		{
+			"name": "MIM_02-480w.avif",
+			"path": "/Pictures/responsive/MIM_02-480w.avif"
+		},
+		{
+			"name": "MIM_02-480w.webp",
+			"path": "/Pictures/responsive/MIM_02-480w.webp"
+		},
+		{
+			"name": "MIM_02-800w.avif",
+			"path": "/Pictures/responsive/MIM_02-800w.avif"
+		},
+		{
+			"name": "MIM_02-800w.webp",
+			"path": "/Pictures/responsive/MIM_02-800w.webp"
+		},
+		{
+			"name": "MIM_03-480w.avif",
+			"path": "/Pictures/responsive/MIM_03-480w.avif"
+		},
+		{
+			"name": "MIM_03-480w.webp",
+			"path": "/Pictures/responsive/MIM_03-480w.webp"
+		},
+		{
+			"name": "MIM_03-800w.avif",
+			"path": "/Pictures/responsive/MIM_03-800w.avif"
+		},
+		{
+			"name": "MIM_03-800w.webp",
+			"path": "/Pictures/responsive/MIM_03-800w.webp"
+		},
+		{
+			"name": "MIM_04-480w.avif",
+			"path": "/Pictures/responsive/MIM_04-480w.avif"
+		},
+		{
+			"name": "MIM_04-480w.webp",
+			"path": "/Pictures/responsive/MIM_04-480w.webp"
+		},
+		{
+			"name": "MIM_04-800w.avif",
+			"path": "/Pictures/responsive/MIM_04-800w.avif"
+		},
+		{
+			"name": "MIM_04-800w.webp",
+			"path": "/Pictures/responsive/MIM_04-800w.webp"
+		},
+		{
+			"name": "MIM_05-480w.avif",
+			"path": "/Pictures/responsive/MIM_05-480w.avif"
+		},
+		{
+			"name": "MIM_05-480w.webp",
+			"path": "/Pictures/responsive/MIM_05-480w.webp"
+		},
+		{
+			"name": "MIM_05-800w.avif",
+			"path": "/Pictures/responsive/MIM_05-800w.avif"
+		},
+		{
+			"name": "MIM_05-800w.webp",
+			"path": "/Pictures/responsive/MIM_05-800w.webp"
+		},
+		{
+			"name": "Plastic_01-480w.avif",
+			"path": "/Pictures/responsive/Plastic_01-480w.avif"
+		},
+		{
+			"name": "Plastic_01-480w.webp",
+			"path": "/Pictures/responsive/Plastic_01-480w.webp"
+		},
+		{
+			"name": "Plastic_01-800w.avif",
+			"path": "/Pictures/responsive/Plastic_01-800w.avif"
+		},
+		{
+			"name": "Plastic_01-800w.webp",
+			"path": "/Pictures/responsive/Plastic_01-800w.webp"
+		},
+		{
+			"name": "Plastic_02-480w.avif",
+			"path": "/Pictures/responsive/Plastic_02-480w.avif"
+		},
+		{
+			"name": "Plastic_02-480w.webp",
+			"path": "/Pictures/responsive/Plastic_02-480w.webp"
+		},
+		{
+			"name": "Plastic_02-800w.avif",
+			"path": "/Pictures/responsive/Plastic_02-800w.avif"
+		},
+		{
+			"name": "Plastic_02-800w.webp",
+			"path": "/Pictures/responsive/Plastic_02-800w.webp"
+		},
+		{
+			"name": "Plastic_03-480w.avif",
+			"path": "/Pictures/responsive/Plastic_03-480w.avif"
+		},
+		{
+			"name": "Plastic_03-480w.webp",
+			"path": "/Pictures/responsive/Plastic_03-480w.webp"
+		},
+		{
+			"name": "Plastic_03-800w.avif",
+			"path": "/Pictures/responsive/Plastic_03-800w.avif"
+		},
+		{
+			"name": "Plastic_03-800w.webp",
+			"path": "/Pictures/responsive/Plastic_03-800w.webp"
+		},
+		{
+			"name": "Plastic_04-480w.avif",
+			"path": "/Pictures/responsive/Plastic_04-480w.avif"
+		},
+		{
+			"name": "Plastic_04-480w.webp",
+			"path": "/Pictures/responsive/Plastic_04-480w.webp"
+		},
+		{
+			"name": "Plastic_04-800w.avif",
+			"path": "/Pictures/responsive/Plastic_04-800w.avif"
+		},
+		{
+			"name": "Plastic_04-800w.webp",
+			"path": "/Pictures/responsive/Plastic_04-800w.webp"
+		},
+		{
+			"name": "Plastic_05-480w.avif",
+			"path": "/Pictures/responsive/Plastic_05-480w.avif"
+		},
+		{
+			"name": "Plastic_05-480w.webp",
+			"path": "/Pictures/responsive/Plastic_05-480w.webp"
+		},
+		{
+			"name": "Plastic_05-800w.avif",
+			"path": "/Pictures/responsive/Plastic_05-800w.avif"
+		},
+		{
+			"name": "Plastic_05-800w.webp",
+			"path": "/Pictures/responsive/Plastic_05-800w.webp"
+		},
+		{
+			"name": "Plastic_06-480w.avif",
+			"path": "/Pictures/responsive/Plastic_06-480w.avif"
+		},
+		{
+			"name": "Plastic_06-480w.webp",
+			"path": "/Pictures/responsive/Plastic_06-480w.webp"
+		},
+		{
+			"name": "Plastic_06-800w.avif",
+			"path": "/Pictures/responsive/Plastic_06-800w.avif"
+		},
+		{
+			"name": "Plastic_06-800w.webp",
+			"path": "/Pictures/responsive/Plastic_06-800w.webp"
+		},
+		{
+			"name": "Plastic_07-480w.avif",
+			"path": "/Pictures/responsive/Plastic_07-480w.avif"
+		},
+		{
+			"name": "Plastic_07-480w.webp",
+			"path": "/Pictures/responsive/Plastic_07-480w.webp"
+		},
+		{
+			"name": "Plastic_07-800w.avif",
+			"path": "/Pictures/responsive/Plastic_07-800w.avif"
+		},
+		{
+			"name": "Plastic_07-800w.webp",
+			"path": "/Pictures/responsive/Plastic_07-800w.webp"
+		},
+		{
+			"name": "Stamp_01-480w.avif",
+			"path": "/Pictures/responsive/Stamp_01-480w.avif"
+		},
+		{
+			"name": "Stamp_01-480w.webp",
+			"path": "/Pictures/responsive/Stamp_01-480w.webp"
+		},
+		{
+			"name": "Stamp_01-800w.avif",
+			"path": "/Pictures/responsive/Stamp_01-800w.avif"
+		},
+		{
+			"name": "Stamp_01-800w.webp",
+			"path": "/Pictures/responsive/Stamp_01-800w.webp"
+		}
+	],
+	"folders": []
+}

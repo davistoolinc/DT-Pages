@@ -1,0 +1,17 @@
+{
+  "name": "dt-pages",
+  "main": "workers/contact-worker.js",
+  "compatibility_date": "2026-10-23",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "SEND_EMAIL"
+      , "remote": true
+    }
+  ]
+}

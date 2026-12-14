@@ -1,5 +1,12 @@
 {
 	"scripts": {
-		"build": "node build/build.mjs"
+		"build": "node build/build.mjs",
+		"dev": "wrangler dev"
+	},
+	"dependencies": {
+		"strip-comments": "^2.0.1"
+	},
+	"devDependencies": {
+		"wrangler": "^4.171.0"
 	}
 }

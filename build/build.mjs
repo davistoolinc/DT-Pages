@@ -2,17 +2,19 @@ import fs from 'node:fs/promises'; import pth from 'node:path'; import process f
 import strip from 'strip-comments';
 const root = pth.join(process.argv[1], '../..'), isCF = process.argv[1].startsWith('/opt/buildhome/'),
 	buildMS = Date.now(), htmlCommRx = /<!--(?!-|>)(?:[^<-]|<(?!!--(?!>))|-(?!-!>))*?(?<!<!-)-->/g,
-	excludedFolders = ['node_modules', '.git', '.github', '.vscode', 'functions', 'build'],
+	excludedFolders = ['node_modules', '.git', '.github', '.vscode', '.wrangler', 'functions', 'workers', 'build'],
 	excludedExts = [
 		// media
-			'png', 'webp', 'jpg', 'mp4', 'ico', 'xbs',
+			'png', 'webp', 'avif', 'jpg', 'mp4', 'ico', 'xbs',
 		// font
-			'ttf', 'woff', 'woff2', 'otf',
+			'ttf', 'woff', 'woff2', 'otf', 'eot', 'svg',
 		// text
-			'md', 'cjs', 'csv', 'TODO'
+			'md', 'cjs', 'csv', 'TODO',
+		// config
+			'jsonc', 'assetsignore'
 	],
 	deleteFile = [
-		item => item[0] === '.',
+		item => item[0] === '.' && item !== '.assetsignore',
 		item => item === 'package.json',
 		item => item === 'todo',
 		item => item === 'package-lock.json',
@@ -28,7 +30,7 @@ const buildOutput = {
 async function save(path, newContent, oldContent) {
 	const savePath = isCF ? path : pth.join(root, 'build', 'output', pth.relative(root, path));
 	isCF || await fs.mkdir(pth.join(savePath, '..'), { recursive: true });
-	return oldContent === newContent || fs.writeFile(savePath, newContent, 'utf8');
+	return (isCF && oldContent === newContent) || fs.writeFile(savePath, newContent, 'utf8');
 }
 async function processFile(path) {
 	const ext = (['mjs', 'js', 'css', 'html'].some(e => path.endsWith(`.${e}.txt`)) ? path.slice(0, -4) : path) // FlightDeck ships client assets as txt files, which still need comments stripped and build injected in HTML. If such a file is found, splice off the .txt ending and act according to the "secondary" extension
@@ -37,7 +39,7 @@ async function processFile(path) {
 	if (path.includes('.min.')) { return; } // console.log('minified file', path); }
 	if (excludedExts.includes(ext)) { return; } // console.log('excluded extension', path); }
 	console.log('processFile', path.slice(root.length));
-	const oldContent = await fs.readFile(path, 'utf8'); let newContent;
+	const oldContent = (await fs.readFile(path, 'utf8')).replace(/^\uFEFF/, ''); let newContent;
 	if (['mjs', 'js', 'css'].includes(ext)) { newContent = `/* ${buildMS} */\n${strip(oldContent, { preserveNewlines: true })}`; } // strip-comments doesn't appear to support HTML comments, as it claims
 	else if (ext === 'html') { newContent = await processHTML(oldContent, path, true); }
 	await save(path, newContent || oldContent, oldContent);
@@ -69,7 +71,7 @@ async function crawlDir(path) {
 			if (excludedFolders.includes(item)) { continue; } // console.log('excluded folder', itemPath); continue; }
 			await crawlDir(itemPath); ls.folders.push({ name: item, path: itemPath.slice(root.length) });
 		}
-		else if (isCF && deleteFile.some(fn => fn(item, path))) { await fs.rm(itemPath); console.log('deleted ' + itemPath); }
+		else if (deleteFile.some(fn => fn(item, path))) { if (isCF) { await fs.rm(itemPath); console.log('deleted ' + itemPath); } }
 		else { await processFile(itemPath); ls.files.push({ name: item, path: itemPath.slice(root.length) }); }
 	}
 	await save(pth.join(path, 'ls.json'), JSON.stringify(ls, null, '\t'));
