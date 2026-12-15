@@ -126,6 +126,8 @@ function initContactForm() {
     const errorMsg    = document.getElementById('form-error');
     if (!form) return;
 
+    const formLoadedAt = Date.now();
+
     // Track required fields and live pre-submission requirements status
     const requiredItems = [
         { el: form.querySelector('#cf-first-name'), label: 'First Name' },
@@ -185,6 +187,25 @@ function initContactForm() {
 
     updateRequirementsStatus();
 
+    const TURNSTILE_SITEKEY = '0x4AAAAAAGwNbBPTkFLFm5sN';
+    const TURNSTILE_ACTION  = 'contact';
+    const turnstileContainer = document.getElementById('contact-turnstile');
+    let contactWidgetId;
+
+    function renderContactTurnstile() {
+        if (!turnstileContainer || !window.turnstile || contactWidgetId !== undefined) return;
+        contactWidgetId = window.turnstile.render('#contact-turnstile', {
+            sitekey: TURNSTILE_SITEKEY,
+            action:  TURNSTILE_ACTION,
+            theme:   'dark',
+        });
+    }
+
+    window.onContactTurnstileLoad = renderContactTurnstile;
+    if (window.turnstile) {
+        renderContactTurnstile();
+    }
+
     // ── Contact Worker endpoint (same-origin via root wrangler.jsonc) ────────
     // Works automatically on localhost (wrangler dev), branch previews, the
     // current testing domain, and the future production domain with no edits.
@@ -193,14 +214,7 @@ function initContactForm() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // ── Client-side honeypot check ────────────────────────────────────────
-        const data      = new FormData(form);
-        const honeypot  = data.get('website_url_hp');
-        if (honeypot && honeypot.trim() !== '') {
-            // Silently "succeed" — don't reveal to bots
-            showSuccess();
-            return;
-        }
+        const data = new FormData(form);
 
         // ── Native HTML5 validation ───────────────────────────────────────────
         if (!form.checkValidity()) {
@@ -217,19 +231,36 @@ function initContactForm() {
             return;
         }
 
+        // ── Turnstile token check ─────────────────────────────────────────────
+        const turnstileToken = (
+            (contactWidgetId !== undefined && window.turnstile
+                ? window.turnstile.getResponse(contactWidgetId)
+                : '') ||
+            data.get('cf-turnstile-response') ||
+            ''
+        ).trim();
+
+        if (!turnstileToken) {
+            hideMessages();
+            showError('Please complete the verification check and try again.');
+            return;
+        }
+
         // ── Loading state ─────────────────────────────────────────────────────
         setSubmitting(true);
         hideMessages();
 
         // ── Build payload ─────────────────────────────────────────────────────
         const payload = {
-            website_url_hp: data.get('website_url_hp') || '',
-            first_name:     data.get('first_name')     || '',
-            last_name:      data.get('last_name')      || '',
-            company:        data.get('company')  || '',
-            email:          data.get('email')    || '',
-            phone:          data.get('phone')    || '',
-            message:        data.get('message')  || '',
+            company_fax:             data.get('company_fax') || '',
+            form_elapsed_ms:         Math.max(0, Date.now() - formLoadedAt),
+            first_name:              data.get('first_name')     || '',
+            last_name:               data.get('last_name')      || '',
+            company:                 data.get('company')  || '',
+            email:                   data.get('email')    || '',
+            phone:                   data.get('phone')    || '',
+            message:                 data.get('message')  || '',
+            'cf-turnstile-response': turnstileToken,
         };
 
         // ── POST to Cloudflare Worker ─────────────────────────────────────────
@@ -263,6 +294,9 @@ function initContactForm() {
             showError('Could not reach the server. Please check your connection and try again, or call us directly at (509) 891-5568.');
         } finally {
             setSubmitting(false);
+            if (contactWidgetId !== undefined && window.turnstile) {
+                window.turnstile.reset(contactWidgetId);
+            }
         }
     });
 

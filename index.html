@@ -784,15 +784,15 @@
                             <p class="form-required-note">
                                 <span class="required-mark" aria-hidden="true">*</span> indicates required field
                             </p>
-                            <div class="hp-field" aria-hidden="true">
-                                <label for="cf-hp-website" class="visually-hidden">Website or URL</label>
+                            <div class="form-ext-wrap" aria-hidden="true">
+                                <label for="cf-company-fax">Company Fax</label>
                                 <input
                                     type="text"
-                                    id="cf-hp-website"
-                                    name="website_url_hp"
+                                    id="cf-company-fax"
+                                    name="company_fax"
                                     tabindex="-1"
-                                    autocomplete="off"
-                                    placeholder="Website or URL">
+                                    autocomplete="new-password"
+                                    placeholder="Fax number">
                             </div>
 
                             <div class="form-row">
@@ -870,6 +870,8 @@
                             <p class="form-submit-hint" id="form-submit-hint" role="status" aria-live="polite">
                                 <span class="required-mark" aria-hidden="true">*</span> Required before submission: <strong>First Name, Last Name, Email, Message</strong>
                             </p>
+
+                            <div id="contact-turnstile"></div>
 
                             <button type="submit" class="btn-primary form-submit">Send Message</button>
 
@@ -963,5 +965,6 @@
         </dialog>
 
         <script src="index.js"></script>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onContactTurnstileLoad&render=explicit" async defer></script>
     </body>
 </html>

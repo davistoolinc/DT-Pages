@@ -21,6 +21,9 @@
       "enabled": true
     }
   },
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "davistoolinc.com,www.davistoolinc.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -31,5 +34,9 @@
       "name": "SEND_EMAIL",
       "remote": true
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  }
 }
