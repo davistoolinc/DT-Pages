@@ -1,0 +1,14 @@
+# Legacy multi-page URLs -> canonical single-page anchors
+/index.html https://davistoolinc.com/ 301
+/markets https://davistoolinc.com/#markets 301
+/markets/ https://davistoolinc.com/#markets 301
+/markets.html https://davistoolinc.com/#markets 301
+/capabilities https://davistoolinc.com/#capabilities 301
+/capabilities/ https://davistoolinc.com/#capabilities 301
+/capabilities.html https://davistoolinc.com/#capabilities 301
+/facility https://davistoolinc.com/#facility 301
+/facility/ https://davistoolinc.com/#facility 301
+/facility.html https://davistoolinc.com/#facility 301
+/contact https://davistoolinc.com/#contact 301
+/contact/ https://davistoolinc.com/#contact 301
+/contact.html https://davistoolinc.com/#contact 301

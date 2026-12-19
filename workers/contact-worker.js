@@ -269,6 +269,15 @@ export default {
                 confidence: spamScreen.confidence,
                 reason:     spamScreen.reason,
                 model:      AI_SPAM_MODEL,
+                submission: {
+                    name:           cleanName,
+                    company:        cleanCompany,
+                    email:          cleanEmail,
+                    phone:          cleanPhone,
+                    interest:       cleanInterest || null,
+                    originLocation: originLocation || null,
+                    message:        cleanMessage.slice(0, AI_SPAM_MAX_MESSAGE_CHARS),
+                },
             }));
             // Silently "succeed" without sending email so spammers cannot iterate
             return jsonResponse({ ok: true }, 200, corsOrigin);
